@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Rules Registry — Independent Open Agentic Web Peer Site</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EOG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" style="background:linear-gradient(135deg,#10b981,#38bdf8);">RR</div>
+      <div>
+        <h1>Open Rules Registry</h1>
+        <div class="brand-sub">Site 2 • Independently Conforming Open Agentic Web Peer Network (<code>rules_registry</code>)</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="regStatus" class="pill ok"><span class="dot"></span> Validating…</span>
+      <a class="btn btn-sm" href="../">← Back to Site 1: Open Grants Desk</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid-main">
+      <div class="card">
+        <h2>Query <code>rules_verifier</code> Directly</h2>
+        <p class="muted">
+          Other agentic websites (like <strong>Open Grants Desk</strong>) load this site's <code>agent-manifest.json</code> and run <code>rules_verifier</code> in their own visitor's browser per Spec §3.2. You can also test it standalone here.
+        </p>
+        <form id="rulesForm">
+          <div class="field">
+            <label for="regCountry">Country</label>
+            <input id="regCountry" type="text" value="Israel" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="regBudget">Budget (USD)</label>
+              <input id="regBudget" type="number" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="regSolo">Participation</label>
+              <select id="regSolo">
+                <option value="true">Solo developer</option>
+                <option value="false">Team</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-emerald" style="width:100%;" type="submit">Run rules_verifier</button>
+        </form>
+        <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+        <div class="muted" style="font-size:12px;">
+          <strong>Published Peer Artifacts:</strong><br/>
+          • <a href="./agent-manifest.json" target="_blank">agent-manifest.json</a><br/>
+          • <a href="./rules_registry.network.json" target="_blank">rules_registry.network.json</a><br/>
+          • <a href="./links.json" target="_blank">links.json</a>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h2>Published Eligibility Rule Sets</h2>
+          <div id="ruleCards" class="match-grid"></div>
+        </div>
+        <div class="card">
+          <h2>Structured <code>rules_verifier</code> Output</h2>
+          <pre id="regOutput" class="code-box">Submit a query to view verified eligibility evaluations.</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { validateAgenticSiteBundle } from "../runtime/validator.js";
+    import { verifyEligibilityRules, listRuleSets } from "./rules-data.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    async function init() {
+      const [manifest, network, links] = await Promise.all([
+        fetch("./agent-manifest.json").then((r) => r.json()),
+        fetch("./rules_registry.network.json").then((r) => r.json()),
+        fetch("./links.json").then((r) => r.json()),
+      ]);
+      const report = validateAgenticSiteBundle({ manifest, network, links, networkName: "rules_registry" });
+      $("regStatus").innerHTML = report.valid
+        ? `<span class="dot"></span> MVP 0.3 Peer Conforming (${report.score}%)`
+        : `Validation Error (${report.errors.length})`;
+
+      const list = listRuleSets();
+      $("ruleCards").innerHTML = list.ruleSets.map((r) => `
+        <div class="match-card">
+          <strong>${r.title}</strong>
+          <div class="muted" style="font-size:12px;margin-top:4px;">
+            ID: <code>${r.id}</code><br/>
+            Deadline (UTC): <code>${r.deadlineUtc}</code><br/>
+            Solo: ${r.soloAllowed ? "Yes" : "No"} • $0 Verified: ${r.zeroCostVerified ? "Yes" : "No"}
+          </div>
+        </div>
+      `).join("");
+
+      const initial = verifyEligibilityRules({ country: "Israel", solo: true, budgetUsd: 0 });
+      $("regOutput").textContent = JSON.stringify(initial, null, 2);
+    }
+
+    $("rulesForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const res = verifyEligibilityRules({
+        country: $("regCountry").value.trim() || "Israel",
+        solo: $("regSolo").value === "true",
+        budgetUsd: Number($("regBudget").value || 0),
+      });
+      $("regOutput").textContent = JSON.stringify(res, null, 2);
+    });
+
+    init();
+  </script>
+</body>
+</html>

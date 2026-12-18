@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Grants Desk — Open Agentic Web Multi-Agent Site</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='white'%3EOG%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">OG</div>
+      <div>
+        <h1>Open Grants Desk</h1>
+        <div class="brand-sub">Open Agentic Web MVP 0.3 • Browser-Native Multi-Agent Site + Linked Peer Registry</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="specStatusPill" class="pill ok"><span class="dot"></span> Validating spec…</span>
+      <button id="openSettingsBtn" class="btn btn-sm" type="button">⚙ Mode: <span id="modeBadgeLabel">Zero-Key Demo</span></button>
+      <a class="btn btn-sm" href="./rules-registry/" target="_blank" rel="noopener">↗ Site 2: Open Rules Registry</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="desk" role="tab">1. Agent Desk &amp; Live Graph</button>
+      <button class="tab-btn" data-tab="validator" role="tab">2. Open-Source Spec Validator</button>
+      <button class="tab-btn" data-tab="artifacts" role="tab">3. Public Artifacts (.json)</button>
+    </nav>
+
+    <!-- TAB 1: AGENT DESK -->
+    <section id="tab-desk" class="tab-panel active">
+      <div class="grid-main">
+        <!-- Input Panel -->
+        <div class="card">
+          <h2>Launch Multi-Agent Audit</h2>
+          <p class="muted" style="margin-top:-4px;margin-bottom:14px;">
+            Runs 4 local agents + calls the linked <strong>Open Rules Registry</strong> peer site directly in your browser.
+          </p>
+
+          <form id="deskForm">
+            <div class="field">
+              <label for="repoUrl">Public GitHub Repository URL (live CORS fetch)</label>
+              <input id="repoUrl" type="url" placeholder="https://github.com/owner/repo" value="https://github.com/SD9905/c9-draft-room" />
+              <div class="preset-row">
+                <button type="button" class="btn btn-sm preset-repo" data-repo="https://github.com/SD9905/c9-draft-room">SD9905/c9-draft-room</button>
+                <button type="button" class="btn btn-sm preset-repo" data-repo="https://github.com/SD9905/hackathon-hotline">SD9905/hackathon-hotline</button>
+                <button type="button" class="btn btn-sm preset-repo" data-repo="">Custom Summary Only</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="projectSummary">Project Summary / Extra Context (optional)</label>
+              <textarea id="projectSummary" rows="3" placeholder="Describe your stack, goals, or target track...">Browser-native Open Agentic Web multi-agent desk with zero-cost static hosting and open-source spec validator.</textarea>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="countryInput">Entrant Country</label>
+                <input id="countryInput" type="text" value="Israel" />
+              </div>
+              <div class="field">
+                <label for="budgetInput">Max Budget (USD)</label>
+                <input id="budgetInput" type="number" min="0" value="0" />
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="soloCheck" type="checkbox" checked />
+              Solo developer (verify solo eligibility)
+            </label>
+
+            <label class="checkbox-row">
+              <input id="consentCheck" type="checkbox" checked />
+              Show Spec 3.2 Peer Consent Card before loading Site 2 (Open Rules Registry)
+            </label>
+
+            <button id="runDeskBtn" class="btn btn-primary" style="width:100%;" type="submit">
+              ▶ Run Live Multi-Agent Demo
+            </button>
+          </form>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:16px 0;" />
+          <div class="muted" style="font-size:12px;">
+            <strong>Privacy &amp; Trust Boundary (Spec §5):</strong><br/>
+            • Visitor BYOK keys stay in browser memory and are sent <em>only</em> to your chosen LLM router.<br/>
+            • Private context (<code>sly_data</code>) is deny-by-default across site boundaries.
+          </div>
+        </div>
+
+        <!-- Right Workspace: Live Graph + Results + Trace -->
+        <div class="stack">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+              <h2 style="margin:0;">Live Agent Network Graph</h2>
+              <span id="runMetaBadge" class="badge info">Idle — Ready to execute</span>
+            </div>
+            <div class="graph-wrap" id="agentGraph">
+              <div class="agent-node" data-agent="coordinator">
+                <div class="site-tag">Site 1 • Front Man</div>
+                <div class="node-name">coordinator</div>
+                <div class="node-role">Repo fetch &amp; orchestration</div>
+                <div class="node-status">Waiting</div>
+              </div>
+              <div class="agent-node" data-agent="grant_scout">
+                <div class="site-tag">Site 1 • Specialist</div>
+                <div class="node-name">grant_scout</div>
+                <div class="node-role">Matches open grants</div>
+                <div class="node-status">Waiting</div>
+              </div>
+              <div class="agent-node" data-agent="eligibility_auditor">
+                <div class="site-tag">Site 1 • Peer Caller</div>
+                <div class="node-name">eligibility_auditor</div>
+                <div class="node-role">Calls Site 2 via Spec §3.2</div>
+                <div class="node-status">Waiting</div>
+              </div>
+              <div class="agent-node peer" data-agent="rules_verifier">
+                <div class="site-tag">Site 2 • Peer Agent</div>
+                <div class="node-name">rules_verifier</div>
+                <div class="node-role">Open Rules Registry</div>
+                <div class="node-status">Unloaded</div>
+              </div>
+              <div class="agent-node" data-agent="submission_architect">
+                <div class="site-tag">Site 1 • Specialist</div>
+                <div class="node-name">submission_architect</div>
+                <div class="node-role">Story &amp; &lt;2m demo script</div>
+                <div class="node-status">Waiting</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="resultsSection" class="card" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <h2 style="margin:0;">Matched Opportunities &amp; Verified Eligibility</h2>
+              <span id="peerSecurityNote" class="badge pass">0 secrets leaked to peer</span>
+            </div>
+            <div id="matchGrid" class="match-grid"></div>
+
+            <div style="margin-top:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">Drafted Submission Package &amp; &lt;2 min Human-Voice Demo Script</h3>
+                <button id="copyDraftBtn" class="btn btn-sm btn-emerald" type="button">Copy Markdown Draft</button>
+              </div>
+              <div id="draftOutput" class="code-box"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h2 style="margin:0;">Execution Trace &amp; JSON Payload Inspector</h2>
+              <span class="muted" style="font-size:12px;">Click any step to inspect exact request/response JSON</span>
+            </div>
+            <div id="traceList" class="trace-list">
+              <div class="muted">Run the agent desk to inspect live tool calls, peer consent events, and JSON payloads.</div>
+            </div>
+            <div id="payloadInspectorWrap" style="display:none;margin-top:12px;">
+              <h3 id="payloadTitle" style="font-size:13px;color:var(--sky);">Selected Step Payload</h3>
+              <pre id="payloadInspector" class="code-box"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: OPEN-SOURCE SPEC VALIDATOR -->
+    <section id="tab-validator" class="tab-panel">
+      <div class="grid-main">
+        <div class="card">
+          <h2>Open Agentic Web Manifest Validator</h2>
+          <p class="muted">
+            Community tool validating any agentic website's <code>agent-manifest.json</code>, resolved Neuro SAN <code>.network.json</code>, and <code>links.json</code> against <strong>MVP Profile 0.3</strong>.
+          </p>
+
+          <div class="field">
+            <label for="validatorUrl">Validate Live Agentic Site Base URL</label>
+            <div style="display:flex;gap:8px;">
+              <input id="validatorUrl" type="text" value="./" placeholder="https://example.github.io/my-agent-site/" />
+              <button id="validateUrlBtn" class="btn btn-primary btn-sm" type="button">Fetch &amp; Validate</button>
+            </div>
+          </div>
+
+          <div class="preset-row" style="margin-bottom:14px;">
+            <button type="button" class="btn btn-sm val-preset" data-preset="site1">Site 1: Open Grants Desk</button>
+            <button type="button" class="btn btn-sm val-preset" data-preset="site2">Site 2: Open Rules Registry</button>
+            <button type="button" class="btn btn-sm val-preset btn-rose" data-preset="broken">Test Broken Manifest</button>
+          </div>
+
+          <div class="field">
+            <label for="valManifestJson">agent-manifest.json</label>
+            <textarea id="valManifestJson" rows="6"></textarea>
+          </div>
+          <div class="field">
+            <label for="valNetworkJson">Resolved .network.json</label>
+            <textarea id="valNetworkJson" rows="6"></textarea>
+          </div>
+          <button id="validateJsonBtn" class="btn btn-emerald" style="width:100%;" type="button">Validate JSON Payload</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="margin:0;">Conformance Report</h2>
+            <span id="validatorScoreBadge" class="badge info">Ready</span>
+          </div>
+          <div id="validatorReport" class="stack">
+            <p class="muted">Choose a preset or enter a site URL to run the Open Agentic Web MVP 0.3 conformance checks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PUBLIC ARTIFACTS -->
+    <section id="tab-artifacts" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;">Published Data-Only Agentic Artifacts</h2>
+            <div class="muted">Static JSON files served with CORS (<code>Access-Control-Allow-Origin: *</code> on GitHub Pages)</div>
+          </div>
+          <div class="preset-row">
+            <button class="btn btn-sm artifact-btn" data-path="./agent-manifest.json" type="button">Site 1 agent-manifest.json</button>
+            <button class="btn btn-sm artifact-btn" data-path="./open_grants_desk.network.json" type="button">Site 1 open_grants_desk.network.json</button>
+            <button class="btn btn-sm artifact-btn" data-path="./links.json" type="button">Site 1 links.json</button>
+            <button class="btn btn-sm artifact-btn" data-path="./rules-registry/agent-manifest.json" type="button">Site 2 agent-manifest.json</button>
+            <button class="btn btn-sm artifact-btn" data-path="./rules-registry/rules_registry.network.json" type="button">Site 2 rules_registry.network.json</button>
+          </div>
+        </div>
+        <pre id="artifactViewer" class="code-box">Select an artifact above to inspect it live.</pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- BYOK LLM SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <h2 id="settingsTitle" style="margin-top:0;">Pluggable Inference &amp; BYOK Settings</h2>
+      <p class="muted">
+        Run in instant <strong>Zero-Key Guided Demo Mode</strong> or bring your own free LLM key (e.g. Google Gemini OpenAI-compatible CORS endpoint). Your key stays in this browser tab and is <strong>never sent to peer agentic sites</strong>.
+      </p>
+
+      <div class="field">
+        <label for="llmModeSelect">Execution Mode</label>
+        <select id="llmModeSelect">
+          <option value="demo">Zero-Key Guided Demo Mode (instant, no API key required)</option>
+          <option value="byok">Live BYOK LLM Mode (calls your chosen OpenAI-compatible router)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="llmRouterSelect">LLM Router Preset</label>
+        <select id="llmRouterSelect">
+          <option value="https://generativelanguage.googleapis.com/v1beta/openai|gemini-flash-latest">Google Gemini (Free Tier, OpenAI-compatible)</option>
+          <option value="https://api.otari.ai/api/v1|alibaba/qwen3.8-flash">Mozilla Otari</option>
+          <option value="https://openrouter.ai/api/v1|google/gemini-2.0-flash-exp:free">OpenRouter (Free Model)</option>
+        </select>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="llmBaseUrl">Router Base URL</label>
+          <input id="llmBaseUrl" type="url" value="https://generativelanguage.googleapis.com/v1beta/openai" />
+        </div>
+        <div class="field">
+          <label for="llmModel">Model Name</label>
+          <input id="llmModel" type="text" value="gemini-flash-latest" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="llmApiKey">Visitor API Key (memory / session only)</label>
+        <input id="llmApiKey" type="password" placeholder="Paste your free GEMINI_API_KEY or router key..." autocomplete="off" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="btn" type="button">Cancel</button>
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save Configuration</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPEC 3.2 PEER CONSENT CARD MODAL -->
+  <div id="consentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="modal">
+      <div class="badge info" style="margin-bottom:8px;">Open Agentic Web Spec §3.2 • Peer Consent</div>
+      <h2 id="consentTitle" style="margin-top:0;">Allow Cross-Site Peer Agent Load?</h2>
+      <p class="muted">
+        <strong>eligibility_auditor</strong> wants to load a published agent network from <strong id="consentPeerLabel">Open Rules Registry</strong> and run it locally in your browser.
+      </p>
+      <div class="code-box" style="margin:10px 0;">
+        <div><strong>Peer Host:</strong> <span id="consentPeerHost"></span></div>
+        <div><strong>Peer Network URL:</strong> <span id="consentPeerUrl"></span></div>
+        <div style="margin-top:6px;"><strong>Request Preview (first 140 chars):</strong></div>
+        <div id="consentPreview" style="color:#93c5fd;"></div>
+      </div>
+      <div class="muted" style="font-size:12px;">
+        ✓ Visitor BYOK key is <strong>never</strong> forwarded to the peer site.<br/>
+        ✓ Private context (<code>sly_data</code>) is stripped (deny-by-default).
+      </div>
+      <div class="modal-actions">
+        <button id="consentDenyBtn" class="btn btn-rose" type="button">Deny</button>
+        <button id="consentAlwaysBtn" class="btn" type="button">Always Allow Host</button>
+        <button id="consentAllowBtn" class="btn btn-emerald" type="button">Allow Once</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "open_grants_desk",
+  "front_man": "coordinator",
+  "available": false,
+  "reason": "Static site; browser runtime executes locally."
+}

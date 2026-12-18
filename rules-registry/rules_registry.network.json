@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "name": "rules_registry",
+    "version": "1.0.0",
+    "spec_profile": "worldwide-agentic-web-mvp-0.3",
+    "description": "Peer-callable Open Agentic Web compliance network that verifies hackathon and grant eligibility rules against grounded official rule sets.",
+    "sample_queries": [
+      "Verify eligibility for Israel, solo entrant, $0 budget on open-agentic-web-2026 and stellar-hacks-full-orbit.",
+      "List all verified rule sets and their UTC deadlines."
+    ]
+  },
+  "llm_config": {
+    "model_name": "gemini-flash-latest",
+    "temperature": 0.1
+  },
+  "max_steps": 8,
+  "limits": {
+    "max_depth": 2,
+    "max_agent_calls": 8,
+    "max_peer_calls": 0,
+    "timeout_ms": 45000
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Open Rules Registry",
+      "grounding_rules": "Return only verified rule evaluations from website_verify_eligibility_rules and website_list_rule_sets. Never guess legal eligibility or modify deadlines."
+    }
+  },
+  "tools": [
+    {
+      "name": "rules_verifier",
+      "role": "Registry Front Agent",
+      "function": {
+        "description": "Verifies entrant eligibility (country, solo/team, $0 budget, special submission rules) for requested hackathon or grant IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Concise eligibility verification query specifying country, solo/team status, budget, and opportunity IDs."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are rules_verifier on {site_name}. {grounding_rules} Delegate jurisdiction screening to jurisdiction_checker when needed and run website_verify_eligibility_rules to return a pass/warn/fail matrix with exact caveats and deadlines.",
+      "tools": [
+        "jurisdiction_checker",
+        "website_verify_eligibility_rules",
+        "website_list_rule_sets"
+      ]
+    },
+    {
+      "name": "jurisdiction_checker",
+      "role": "Jurisdiction & Sanctions Specialist",
+      "function": {
+        "description": "Checks country-level eligibility and excluded jurisdictions against published official hackathon rules.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Country name and opportunity IDs to screen."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are jurisdiction_checker on {site_name}. {grounding_rules} Use website_verify_eligibility_rules to confirm whether the country is explicitly eligible, excluded, or requires identity verification.",
+      "tools": [
+        "website_verify_eligibility_rules"
+      ]
+    }
+  ]
+}

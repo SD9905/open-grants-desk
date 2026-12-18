@@ -1,0 +1,82 @@
+{
+  "brand": "Open Rules Registry",
+  "networks": [
+    {
+      "name": "rules_registry",
+      "front_man": "rules_verifier",
+      "hocon": "./rules_registry.network.json",
+      "description": "Independent Open Agentic Web peer site publishing machine-verifiable hackathon and open-source grant eligibility rules (jurisdictions, solo rules, $0 feasibility, and deadlines).",
+      "tags": [
+        "open-agentic-web",
+        "rules-registry",
+        "compliance",
+        "peer-agent-site"
+      ],
+      "sample_queries": [
+        "Verify eligibility for Israel, solo entrant, $0 budget on open-agentic-web-2026 and stellar-hacks-full-orbit.",
+        "List all verified rule sets and their UTC deadlines."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "default_model": "gemini-flash-latest"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "allow_origins": [],
+    "deny_origins": [],
+    "require_user_consent": true,
+    "private_context_default": "deny",
+    "note": "Leaf compliance registry: answers peer callers locally in their browser without contacting further external origins."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rules_registry",
+    "front_man": "rules_verifier",
+    "available": false,
+    "reason": "Static Open Agentic Web leaf registry."
+  },
+  "theme": {
+    "primary": "#10b981",
+    "accent": "#38bdf8",
+    "mode": "dark"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rules_registry",
+        "front_man": "rules_verifier",
+        "aliases": [
+          "rules_registry",
+          "rules_verifier"
+        ],
+        "url": "rules_registry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./rules-data.js",
+    "agentTools": [
+      "verify_eligibility_rules",
+      "list_rule_sets"
+    ]
+  }
+}

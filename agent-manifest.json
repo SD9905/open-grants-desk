@@ -1,0 +1,123 @@
+{
+  "brand": "Open Grants Desk",
+  "networks": [
+    {
+      "name": "open_grants_desk",
+      "front_man": "coordinator",
+      "hocon": "./open_grants_desk.network.json",
+      "description": "Browser-native multi-agent desk that inspects a GitHub repository, scouts open hackathons and grants, audits country/solo/$0 eligibility via the linked Open Rules Registry peer site, and drafts submission packages.",
+      "tags": [
+        "open-agentic-web",
+        "multi-agent",
+        "grants",
+        "hackathons",
+        "cross-site-agents",
+        "byok"
+      ],
+      "sample_queries": [
+        "Audit https://github.com/SD9905/c9-draft-room for a solo developer in Israel with a $0 budget and draft a submission plan.",
+        "Find open AI agent or developer-tool hackathons with cash prizes, $0 cost, and solo eligibility.",
+        "Check whether a solo entrant from Israel can enter the Open Agentic Web Challenge and Stellar Hacks on a $0 budget."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "default_model": "gemini-flash-latest",
+    "supported_routers": [
+      {
+        "id": "gemini",
+        "label": "Google Gemini (OpenAI-compatible, free tier)",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "default_model": "gemini-flash-latest"
+      },
+      {
+        "id": "otari",
+        "label": "Mozilla Otari",
+        "base_url": "https://api.otari.ai/api/v1",
+        "default_model": "alibaba/qwen3.8-flash"
+      },
+      {
+        "id": "openrouter",
+        "label": "OpenRouter",
+        "base_url": "https://openrouter.ai/api/v1",
+        "default_model": "google/gemini-2.0-flash-exp:free"
+      }
+    ]
+  },
+  "allowed_peers": [
+    "same-origin",
+    "https://sd9905.github.io",
+    "http://127.0.0.1",
+    "http://localhost"
+  ],
+  "peer_policy": {
+    "mode": "allowlist",
+    "allow_origins": [
+      "same-origin",
+      "https://sd9905.github.io",
+      "http://127.0.0.1",
+      "http://localhost"
+    ],
+    "deny_origins": [],
+    "require_user_consent": true,
+    "private_context_default": "deny",
+    "note": "Peer sites execute locally in the caller browser using the caller's active LLM router. Visitor API keys and private sly_data are never forwarded to peer sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "open_grants_desk",
+    "front_man": "coordinator",
+    "available": false,
+    "reason": "Static Open Agentic Web bundle; all multi-agent execution runs directly in the visitor's browser."
+  },
+  "theme": {
+    "primary": "#6366f1",
+    "accent": "#10b981",
+    "mode": "dark"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "open_grants_desk",
+        "front_man": "coordinator",
+        "aliases": [
+          "open_grants_desk",
+          "coordinator"
+        ],
+        "url": "open_grants_desk"
+      }
+    ],
+    "imports": [
+      {
+        "name": "rules_registry",
+        "url": "./rules-registry/rules_registry",
+        "label": "Open Rules Registry",
+        "purpose": "Verify country/sanctions eligibility, solo participation rules, $0 feasibility, and official submission deadlines."
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": true,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "fetch_github_repo",
+      "search_catalog",
+      "export_submission_draft"
+    ]
+  }
+}

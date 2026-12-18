@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "rules_registry",
+  "front_man": "rules_verifier",
+  "available": false,
+  "reason": "Static leaf registry; browser runtime executes locally."
+}

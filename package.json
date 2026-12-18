@@ -1,0 +1,12 @@
+{
+  "name": "open-grants-desk",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Open Grants Desk + Open Rules Registry: two linked browser-native Open Agentic Web (MVP Profile 0.3) sites with an open-source spec validator.",
+  "license": "MIT",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/conformance.test.mjs"
+  }
+}
