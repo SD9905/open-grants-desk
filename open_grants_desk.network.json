@@ -22,6 +22,7 @@
     "timeout_ms": 90000
   },
   "link_labels": {
+    "https://sd9905.github.io/open-grants-desk/rules-registry/rules_registry": "Open Rules Registry",
     "./rules-registry/rules_registry": "Open Rules Registry"
   },
   "commondefs": {
@@ -99,9 +100,9 @@
           ]
         }
       },
-      "instructions": "You are the eligibility_auditor specialist on {site_name}. {grounding_rules} {partner_rules} Call the linked peer network ./rules-registry/rules_registry to verify jurisdiction eligibility, solo status, $0 cost feasibility, and mandatory submission requirements for each candidate.",
+      "instructions": "You are the eligibility_auditor specialist on {site_name}. {grounding_rules} {partner_rules} Call the linked peer network https://sd9905.github.io/open-grants-desk/rules-registry/rules_registry to verify jurisdiction eligibility, solo status, $0 cost feasibility, and mandatory submission requirements for each candidate.",
       "tools": [
-        "./rules-registry/rules_registry"
+        "https://sd9905.github.io/open-grants-desk/rules-registry/rules_registry"
       ],
       "sly_data_allow": []
     },

@@ -41,7 +41,7 @@ export const GRANTS_CATALOG = [
     prizePoolUsd: 10000,
     topPrizeUsd: 3000,
     prizeType: "XLM (10 winning places: $3,000 down to $400)",
-    deadlineUtc: "2026-12-29T20:00:00Z",
+    deadlineUtc: "2027-01-01T17:00:00Z",
     soloAllowed: true,
     zeroCostFeasible: true,
     tags: ["stellar", "soroban", "rust", "typescript", "payments", "x402", "dev-tools", "testnet", "open-source"],

@@ -48,7 +48,6 @@
     ]
   },
   "allowed_peers": [
-    "same-origin",
     "https://sd9905.github.io",
     "http://127.0.0.1",
     "http://localhost"
@@ -56,7 +55,6 @@
   "peer_policy": {
     "mode": "allowlist",
     "allow_origins": [
-      "same-origin",
       "https://sd9905.github.io",
       "http://127.0.0.1",
       "http://localhost"

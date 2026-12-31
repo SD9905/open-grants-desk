@@ -22,7 +22,7 @@ export const RULE_SETS = {
     id: "stellar-hacks-full-orbit",
     title: "Stellar Hacks: Full Orbit",
     officialRulesUrl: "https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail",
-    deadlineUtc: "2026-12-29T20:00:00Z",
+    deadlineUtc: "2027-01-01T17:00:00Z",
     soloAllowed: true,
     minAge: 18,
     zeroCostVerified: true,
